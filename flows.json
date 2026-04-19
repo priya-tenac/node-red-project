@@ -1,0 +1,615 @@
+[
+    {
+        "id": "6e5501c73f79ef32",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "b2861720a69248bc",
+        "type": "mqtt-broker",
+        "name": "EMQX Broker",
+        "broker": "broker.emqx.io",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "77e5b06bf8973253",
+        "type": "ui-base",
+        "name": "My Dashboard",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "eaf1a15b1fbf945f",
+        "type": "ui-theme",
+        "name": "Default Theme",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#0094CE",
+            "bgPage": "#eeeeee",
+            "groupBg": "#ffffff",
+            "groupOutline": "#cccccc"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "12px",
+            "groupGap": "12px",
+            "groupBorderRadius": "4px",
+            "widgetGap": "12px"
+        }
+    },
+    {
+        "id": "294631a8bd853193",
+        "type": "ui-page",
+        "name": "Gas Dashboard",
+        "ui": "77e5b06bf8973253",
+        "path": "/page1",
+        "icon": "mdi-gas-cylinder",
+        "layout": "grid",
+        "theme": "eaf1a15b1fbf945f",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "e782375ae938bd5f",
+        "type": "ui-group",
+        "name": "Gas Monitor",
+        "page": "294631a8bd853193",
+        "width": 6,
+        "height": 1,
+        "order": -1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "358c3a86289d51ef",
+        "type": "function",
+        "z": "6e5501c73f79ef32",
+        "name": "function 1",
+        "func": "var gasValue = msg.payload;\n\n// Create status\nvar status = gasValue < 300 ? \"SAFE\" :\n    gasValue < 700 ? \"MEDIUM GAS\" : \"DANGER\";\n\n// -------- FOR DASHBOARD --------\nmsg.payload = gasValue;   // ✅ REQUIRED for chart & gauge\nmsg.topic = \"Gas Level\";  // ✅ REQUIRED for graph line\n\n// -------- OPTIONAL EXTRA DATA --------\nmsg.status = status;      // for text node\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 280,
+        "y": 220,
+        "wires": [
+            [
+                "a79c478f86b72a15",
+                "728d72cfeeed673a",
+                "46944e98bd3f9042",
+                "05aed22dbf85b629",
+                "5c68fe7fa8e8b267",
+                "e2c4f4693ea02f6e",
+                "e7f6f7cdb7e346f1",
+                "f4efcd659e1a1936"
+            ]
+        ]
+    },
+    {
+        "id": "a79c478f86b72a15",
+        "type": "debug",
+        "z": "6e5501c73f79ef32",
+        "name": "debug 1",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "e3fe585eac339fb8",
+        "type": "inject",
+        "z": "6e5501c73f79ef32",
+        "name": "Safe Gas",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "100",
+        "payloadType": "num",
+        "x": 100,
+        "y": 140,
+        "wires": [
+            [
+                "358c3a86289d51ef"
+            ]
+        ]
+    },
+    {
+        "id": "d8567039321ed3fe",
+        "type": "inject",
+        "z": "6e5501c73f79ef32",
+        "name": "Medium gas",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "300",
+        "payloadType": "num",
+        "x": 110,
+        "y": 220,
+        "wires": [
+            [
+                "358c3a86289d51ef"
+            ]
+        ]
+    },
+    {
+        "id": "af95aea4e3096e10",
+        "type": "inject",
+        "z": "6e5501c73f79ef32",
+        "name": "Danger",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "600",
+        "payloadType": "num",
+        "x": 90,
+        "y": 300,
+        "wires": [
+            [
+                "358c3a86289d51ef"
+            ]
+        ]
+    },
+    {
+        "id": "05aed22dbf85b629",
+        "type": "mqtt out",
+        "z": "6e5501c73f79ef32",
+        "name": "",
+        "topic": "gas/leakage",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "b2861720a69248bc",
+        "x": 630,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "728d72cfeeed673a",
+        "type": "ui-chart",
+        "z": "6e5501c73f79ef32",
+        "group": "e782375ae938bd5f",
+        "name": "Gas CHart",
+        "label": "Gas Level Over Time",
+        "order": 9007199254740991,
+        "chartType": "line",
+        "category": "topic",
+        "categoryType": "msg",
+        "xAxisLabel": "Time",
+        "xAxisProperty": "",
+        "xAxisPropertyType": "timestamp",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "Gas Level(ppm)",
+        "yAxisProperty": "payload",
+        "yAxisPropertyType": "msg",
+        "ymin": "0",
+        "ymax": "1000",
+        "bins": 10,
+        "action": "append",
+        "stackSeries": false,
+        "pointShape": "circle",
+        "pointRadius": 4,
+        "showLegend": true,
+        "removeOlder": "10",
+        "removeOlderUnit": "60",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0095ff",
+            "#ff0000",
+            "#ff7f0e",
+            "#2ca02c",
+            "#a347e1",
+            "#d62728",
+            "#ff9896",
+            "#9467bd",
+            "#c5b0d5"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 8,
+        "className": "",
+        "interpolation": "linear",
+        "x": 610,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5c68fe7fa8e8b267",
+        "type": "ui-gauge",
+        "z": "6e5501c73f79ef32",
+        "name": "",
+        "group": "e782375ae938bd5f",
+        "order": 0,
+        "value": "payload",
+        "valueType": "msg",
+        "width": 3,
+        "height": 3,
+        "gtype": "gauge-half",
+        "gstyle": "needle",
+        "title": "Gas Level",
+        "alwaysShowTitle": false,
+        "floatingTitlePosition": "top-left",
+        "units": "ppm",
+        "icon": "",
+        "prefix": "",
+        "suffix": "",
+        "segments": [
+            {
+                "from": "0",
+                "color": "#5cd65c",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "400",
+                "color": "#ffc800",
+                "text": "",
+                "textType": "label"
+            },
+            {
+                "from": "700",
+                "color": "#ea5353",
+                "text": "",
+                "textType": "label"
+            }
+        ],
+        "min": 0,
+        "max": "1000",
+        "sizeThickness": 16,
+        "sizeGap": 4,
+        "sizeKeyThickness": 8,
+        "styleRounded": true,
+        "styleGlow": false,
+        "className": "",
+        "x": 600,
+        "y": 400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e2c4f4693ea02f6e",
+        "type": "ui-text",
+        "z": "6e5501c73f79ef32",
+        "group": "e782375ae938bd5f",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "name": "",
+        "label": "Status",
+        "format": "{{msg.payload}}",
+        "layout": "row-spread",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": false,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 570,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "e7f6f7cdb7e346f1",
+        "type": "function",
+        "z": "6e5501c73f79ef32",
+        "name": "ThingSpeak Send",
+        "func": "var gasValue = msg.payload;\n\n// Send to ThingSpeak\nmsg.url = \"https://api.thingspeak.com/update?api_key=P3J9QZ1EGUQV5Z80&field1=\" + gasValue;\nmsg.method = \"GET\";\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 500,
+        "wires": [
+            [
+                "7fe1af7d2a3c0c2b"
+            ]
+        ]
+    },
+    {
+        "id": "7fe1af7d2a3c0c2b",
+        "type": "http request",
+        "z": "6e5501c73f79ef32",
+        "name": "ThingSpeak HTTP",
+        "method": "GET",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 390,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "46944e98bd3f9042",
+        "type": "function",
+        "z": "6e5501c73f79ef32",
+        "name": "ThingsBoard Send",
+        "func": "msg.method = \"POST\";\nmsg.headers = { \"Content-Type\": \"application/json\" };\nmsg.payload = JSON.stringify({ \"gas_level\": Number(msg.payload) });\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 330,
+        "y": 40,
+        "wires": [
+            [
+                "e4eabea7f1538813"
+            ]
+        ]
+    },
+    {
+        "id": "e4eabea7f1538813",
+        "type": "http request",
+        "z": "6e5501c73f79ef32",
+        "name": "ThingsBoard HTTP",
+        "method": "POST",
+        "ret": "txt",
+        "paytoqs": "ignore",
+        "url": "https://eu.thingsboard.cloud/api/v1/ypXSSGKdk1ZrFmsPxOKD/telemetry",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [
+            {
+                "keyType": "other",
+                "keyValue": "Content-Type",
+                "valueType": "other",
+                "valueValue": "application/json"
+            }
+        ],
+        "x": 510,
+        "y": 140,
+        "wires": [
+            [
+                "0d98a476c0ac5764"
+            ]
+        ]
+    },
+    {
+        "id": "0d98a476c0ac5764",
+        "type": "debug",
+        "z": "6e5501c73f79ef32",
+        "name": "debug 2",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 700,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "76f426bbc303c407",
+        "type": "template",
+        "z": "6e5501c73f79ef32",
+        "name": "Gas Alert Email Body",
+        "field": "payload",
+        "fieldType": "msg",
+        "format": "handlebars",
+        "syntax": "mustache",
+        "template": "⚠️ GAS LEAK ALERT!\nGas Level: {{payload.gas_level}} ppm\nStatus: DANGER!\nPlease evacuate and ventilate immediately!",
+        "output": "str",
+        "x": 180,
+        "y": 620,
+        "wires": [
+            [
+                "42ec8b25e154580b"
+            ]
+        ]
+    },
+    {
+        "id": "f4efcd659e1a1936",
+        "type": "switch",
+        "z": "6e5501c73f79ef32",
+        "name": "",
+        "property": "payload.gas_level",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "400",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 110,
+        "y": 440,
+        "wires": [
+            [
+                "80125b29cea56879",
+                "76f426bbc303c407"
+            ]
+        ]
+    },
+    {
+        "id": "80125b29cea56879",
+        "type": "debug",
+        "z": "6e5501c73f79ef32",
+        "name": "debug 3",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 200,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "42ec8b25e154580b",
+        "type": "e-mail",
+        "z": "6e5501c73f79ef32",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "chauhanpriya6307@gmail.com",
+        "dname": "Send Gas Alert",
+        "x": 400,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "d1be3a62d98d9c04",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2",
+            "node-red-node-email": "5.2.1"
+        }
+    }
+]
